@@ -1,0 +1,118 @@
+:root {
+  --luna-primary: #4a90e2; /* Xanh dương thanh lịch */
+  --luna-accent: #d4af37; /* Vàng ánh kim */
+  --luna-bg: #fdfdfd;
+  --luna-dark: #2c3e50;
+  --luna-light: #f8f9fa;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--luna-bg);
+  color: var(--luna-dark);
+}
+
+.navbar {
+  background-color: var(--luna-primary) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand img {
+  transition: transform 0.3s;
+}
+
+.navbar-brand:hover img {
+  transform: scale(1.1);
+}
+
+.btn-primary {
+  background-color: var(--luna-primary);
+  border-color: var(--luna-primary);
+}
+
+.btn-primary:hover {
+  background-color: #357abd;
+  border-color: #357abd;
+}
+
+.carousel-item img {
+  height: 70vh;
+  object-fit: cover;
+  filter: brightness(0.85);
+}
+
+.carousel-caption {
+  background: rgba(0, 0, 0, 0.4);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+h1,
+h2,
+h5 {
+  font-weight: 600;
+}
+
+.card {
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(74, 144, 226, 0.12);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 30px rgba(212, 175, 55, 0.18);
+}
+
+.card-img-top {
+  height: 280px;
+  object-fit: cover;
+}
+
+footer {
+  background: linear-gradient(to bottom, var(--luna-dark), #1a2533);
+}
+
+footer a {
+  transition: color 0.3s;
+}
+
+footer a:hover {
+  color: var(--luna-accent) !important;
+}
+/* Floating Chat */
+#chat-toggle {
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(74, 144, 226, 0.4);
+}
+
+#chat-toggle:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 25px rgba(74, 144, 226, 0.5);
+}
+
+#chat-popup {
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+#chat-popup.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Làm cho popup chat đẹp hơn */
+.card-header {
+  background: linear-gradient(to right, var(--luna-primary), #357abd);
+}
+
+.card-body {
+  background: #f8f9fa;
+}
+
+.card-footer {
+  border-top: 1px solid #dee2e6;
+}

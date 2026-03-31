@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Manage Users</title>
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <div class="admin-container">
+      <div class="sidebar">
+        <h2>Luna Admin</h2>
+        <ul>
+          <li onclick="goPage('dashboard.html')">Dashboard</li>
+          <li onclick="goPage('users.html')">Users</li>
+          <li onclick="goPage('products.html')">Products</li>
+          <li onclick="goPage('orders.html')">Orders</li>
+          <li onclick="logout()">Logout</li>
+        </ul>
+      </div>
+
+      <div class="content">
+        <h1>User Management</h1>
+
+        <div style="background:#fff; padding:15px; margin-bottom:20px; border-radius:8px; box-shadow:0 2px 4px rgba(0,0,0,0.1);">
+          <h3>Thêm Người Dùng Mới</h3>
+          <form id="addUserForm" style="display:flex; gap:10px; flex-wrap:wrap;">
+            <input type="text" id="uName" placeholder="Họ Tên" required style="padding:8px; flex:1">
+            <input type="email" id="uEmail" placeholder="Email" required style="padding:8px; flex:1">
+            <input type="password" id="uPassword" placeholder="Mật khẩu" required style="padding:8px; flex:1">
+            <select id="uRole" style="padding:8px;">
+              <option value="user">User</option>
+              <option value="admin">Admin</option>
+            </select>
+            <button type="submit" style="padding:8px 15px; cursor:pointer;" class="btn btn-primary">Thêm</button>
+          </form>
+        </div>
+
+        <table border="1" width="100%">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="userTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script src="admin.js"></script>
+  </body>
+</html>

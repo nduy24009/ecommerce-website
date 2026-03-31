@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <div class="admin-container">
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+        <h2>Luna Admin</h2>
+        <ul>
+          <li onclick="goPage('dashboard.html')">Dashboard</li>
+          <li onclick="goPage('users.html')">Users</li>
+          <li onclick="goPage('products.html')">Products</li>
+          <li onclick="goPage('orders.html')">Orders</li>
+          <li onclick="logout()">Logout</li>
+        </ul>
+      </div>
+
+      <!-- CONTENT -->
+      <div class="content">
+        <h1>Dashboard</h1>
+
+        <div class="cards">
+          <div class="card">
+            <h3>Total Users</h3>
+            <p id="totalUsers">0</p>
+          </div>
+
+          <div class="card">
+            <h3>Total Reviews</h3>
+            <p id="totalReviews">0</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="admin.js"></script>
+  </body>
+</html>

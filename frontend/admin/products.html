@@ -1,0 +1,107 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Manage Products</title>
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <div class="admin-container">
+      <div class="sidebar">
+        <h2>Luna Admin</h2>
+        <ul>
+          <li onclick="goPage('dashboard.html')">Dashboard</li>
+          <li onclick="goPage('users.html')">Users</li>
+          <li onclick="goPage('products.html')">Products</li>
+          <li onclick="goPage('orders.html')">Orders</li>
+          <li onclick="logout()">Logout</li>
+        </ul>
+      </div>
+
+      <div class="content">
+        <h1>Product Management</h1>
+
+        <div
+          style="
+            background: #fff;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+          "
+        >
+          <h3>Thêm Sản Phẩm Mới</h3>
+          <form
+            id="addProductForm"
+            style="display: flex; gap: 10px; flex-wrap: wrap"
+          >
+            <input
+              type="text"
+              id="pName"
+              placeholder="Tên sản phẩm"
+              required
+              style="padding: 8px; flex: 1"
+            />
+            <input
+              type="number"
+              id="pPrice"
+              placeholder="Giá (VND)"
+              required
+              style="padding: 8px; flex: 1"
+            />
+            <input
+              type="text"
+              id="pCategory"
+              placeholder="Danh mục"
+              required
+              style="padding: 8px; flex: 1"
+            />
+            <input
+              type="text"
+              id="pImage"
+              placeholder="Link ảnh (VD: /images/vao.jpg)"
+              style="padding: 8px; flex: 1"
+            />
+            <input
+              type="text"
+              id="pDesc"
+              placeholder="Mô tả"
+              style="padding: 8px; flex: 2"
+            />
+            <button
+              type="submit"
+              style="
+                padding: 8px 15px;
+                cursor: pointer;
+                background: #28a745;
+                color: #fff;
+                border: none;
+                border-radius: 4px;
+              "
+            >
+              Thêm
+            </button>
+          </form>
+        </div>
+
+        <table
+          border="1"
+          width="100%"
+          style="border-collapse: collapse; text-align: left"
+        >
+          <thead>
+            <tr>
+              <th style="padding: 8px">ID</th>
+              <th style="padding: 8px">Ảnh</th>
+              <th style="padding: 8px">Tên SP</th>
+              <th style="padding: 8px">Giá</th>
+              <th style="padding: 8px">Danh mục</th>
+            </tr>
+          </thead>
+          <tbody id="productTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script src="admin.js"></script>
+  </body>
+</html>

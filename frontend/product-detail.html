@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chi Tiết Sản Phẩm - Luna</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img src="images/logo-luna.png" alt="Luna" height="45" /> Luna
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Trang chủ</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="products.html">Sản phẩm</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">Về Luna</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Liên hệ</a>
+            </li>
+          </ul>
+          <a href="cart.html" class="btn btn-outline-light me-2"
+            ><i class="bi bi-bag"></i> Giỏ hàng</a
+          >
+          <a href="login.html" class="btn btn-outline-light"
+            ><i class="bi bi-person"></i> Đăng nhập</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="container my-3">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+        <li class="breadcrumb-item"><a href="products.html">Sản phẩm</a></li>
+        <li
+          class="breadcrumb-item active"
+          aria-current="page"
+          id="product-name-breadcrumb"
+        >
+          Chi tiết sản phẩm
+        </li>
+      </ol>
+    </nav>
+
+    <!-- Chi tiết sản phẩm -->
+    <section class="container my-5">
+      <div class="row g-5">
+        <!-- Ảnh sản phẩm -->
+        <div class="col-lg-6">
+          <img
+            id="product-main-image"
+            src=""
+            class="img-fluid rounded shadow"
+            alt="Sản phẩm Luna"
+            style="height: 500px; object-fit: contain; background: #fff"
+          />
+        </div>
+
+        <!-- Thông tin sản phẩm -->
+        <div class="col-lg-6">
+          <h1 class="display-5 fw-bold mb-3" id="product-name">Tên Sản Phẩm</h1>
+          <p class="text-muted mb-2">
+            Mã sản phẩm: <span id="product-id">-</span>
+          </p>
+          <h3 class="text-primary fw-bold mb-4" id="product-price">0 ₫</h3>
+
+          <div class="mb-4">
+            <h5>Mô tả sản phẩm</h5>
+            <p id="product-description" class="text-secondary">
+              Đang tải mô tả...
+            </p>
+          </div>
+
+          <!-- Nút hành động -->
+          <div class="d-flex gap-3 mb-5">
+            <button
+              class="btn btn-primary btn-lg flex-grow-1"
+              onclick="addToCartFromDetail()"
+            >
+              <i class="bi bi-bag-plus me-2"></i> Thêm vào giỏ hàng
+            </button>
+            <button class="btn btn-outline-secondary btn-lg">
+              <i class="bi bi-heart me-2"></i> Yêu thích
+            </button>
+          </div>
+
+          <!-- Thông tin bổ sung động theo category -->
+          <div class="accordion" id="productInfoAccordion">
+            <div
+              class="accordion-item"
+              id="size-fit-section"
+              style="display: none"
+            >
+              <h2 class="accordion-header">
+                <button
+                  class="accordion-button"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#flush-size"
+                >
+                  Kích Cỡ & Phù Hợp
+                </button>
+              </h2>
+              <div id="flush-size" class="accordion-collapse collapse show">
+                <div class="accordion-body" id="size-content"></div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button
+                  class="accordion-button"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#flush-material"
+                >
+                  Chất Liệu & Hướng Dẫn Chăm Sóc
+                </button>
+              </h2>
+              <div id="flush-material" class="accordion-collapse collapse show">
+                <div class="accordion-body" id="material-content"></div>
+              </div>
+            </div>
+
+            <div
+              class="accordion-item"
+              id="special-section"
+              style="display: none"
+            >
+              <h2 class="accordion-header">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#flush-special"
+                >
+                  Thông Số Đặc Biệt
+                </button>
+              </h2>
+              <div id="flush-special" class="accordion-collapse collapse">
+                <div class="accordion-body" id="special-content"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PHẦN ĐÁNH GIÁ & NHẬN XÉT ==================== -->
+    <section class="container my-5">
+      <h4 class="mb-4">
+        <i class="bi bi-star-fill text-warning"></i> Đánh giá sản phẩm
+      </h4>
+
+      <!-- Đánh giá trung bình -->
+      <div class="mb-4 p-3 bg-light rounded" id="average-rating">
+        Đang tải đánh giá...
+      </div>
+
+      <!-- Danh sách nhận xét -->
+      <div id="reviews-list" class="mb-5">
+        <!-- JS sẽ load vào đây -->
+      </div>
+
+      <!-- Form viết nhận xét -->
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <h5>Viết đánh giá của bạn</h5>
+          <form id="review-form">
+            <div class="mb-3">
+              <label class="form-label">Đánh giá sao</label><br />
+              <div class="star-rating fs-3" style="cursor: pointer">
+                <span class="star" data-value="1">★</span>
+                <span class="star" data-value="2">★</span>
+                <span class="star" data-value="3">★</span>
+                <span class="star" data-value="4">★</span>
+                <span class="star" data-value="5">★</span>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Nhận xét của bạn</label>
+              <textarea
+                class="form-control"
+                id="review-comment"
+                rows="4"
+                placeholder="Hãy chia sẻ cảm nhận của bạn..."
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Gửi đánh giá</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sản phẩm liên quan -->
+    <section class="container my-5 bg-light py-5 rounded">
+      <h2 class="text-center mb-5">Sản Phẩm Liên Quan</h2>
+      <div class="row" id="related-products"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4 mb-4">
+            <h5>Luna</h5>
+            <p>
+              Ánh trăng trong từng bước chân. Thương hiệu thời trang Việt Nam
+              dành cho phụ nữ hiện đại.
+            </p>
+          </div>
+          <div class="col-md-4 mb-4">
+            <h5>Liên hệ</h5>
+            <ul class="list-unstyled">
+              <li><i class="bi bi-envelope me-2"></i> hello@lunafashion.vn</li>
+              <li><i class="bi bi-telephone me-2"></i> 0123 456 789</li>
+              <li>
+                <i class="bi bi-geo-alt me-2"></i> Quận 1, TP. Hồ Chí Minh
+              </li>
+            </ul>
+          </div>
+          <div class="col-md-4 mb-4">
+            <h5>Theo dõi chúng tôi</h5>
+            <a href="#" class="text-white me-3 fs-4"
+              ><i class="bi bi-facebook"></i
+            ></a>
+            <a href="#" class="text-white me-3 fs-4"
+              ><i class="bi bi-instagram"></i
+            ></a>
+            <a href="#" class="text-white fs-4"><i class="bi bi-tiktok"></i></a>
+          </div>
+        </div>
+        <hr class="bg-light" />
+        <p class="text-center mb-0">&copy; 2026 Luna. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Floating Chat -->
+    <div class="position-fixed bottom-0 end-0 m-4" style="z-index: 1050">
+      <button
+        id="chat-toggle"
+        class="btn btn-primary rounded-circle shadow-lg d-flex align-items-center justify-content-center"
+        style="width: 60px; height: 60px; font-size: 1.8rem"
+      >
+        <i class="bi bi-chat-dots-fill"></i>
+      </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
