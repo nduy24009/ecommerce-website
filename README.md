@@ -38,6 +38,8 @@ node server.js
 http://localhost:3000
 
 ---
+### 6. Report and Presentation
+https://drive.google.com/drive/folders/1elyQGnxfaWwuOgrhNucPRgHe1xuySC1e?usp=drive_link
 
 ## 👨‍💻 Author
 - Group Name: Group 8
